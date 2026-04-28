@@ -1,0 +1,116 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: linear-gradient(160deg, #06060f 0%, #0b0b1a 60%, #06060f 100%);
+    min-height: 100vh;
+    font-family: 'DM Sans', system-ui, sans-serif;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.03);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Remove default button styles */
+  button {
+    cursor: pointer;
+  }
+
+  /* Focus outline */
+  *:focus-visible {
+    outline: 2px solid rgba(34, 211, 238, 0.6);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism card */
+  .glass-card {
+    @apply bg-white/[0.04] backdrop-blur-[20px] border border-white/[0.08] rounded-2xl;
+  }
+
+  /* Smaller glass card */
+  .glass-card-sm {
+    @apply bg-white/[0.06] backdrop-blur-[20px] border border-white/[0.1] rounded-xl;
+  }
+
+  /* Neon text utilities */
+  .text-neon-cyan   { color: #22d3ee; }
+  .text-neon-purple { color: #a78bfa; }
+  .text-neon-green  { color: #34d399; }
+  .text-neon-yellow { color: #fbbf24; }
+  .text-neon-red    { color: #fb7185; }
+  .text-neon-orange { color: #fb923c; }
+
+  /* Progress bar track */
+  .progress-track {
+    @apply bg-white/[0.06] rounded-full overflow-hidden;
+  }
+
+  /* Table styles */
+  .tracker-table th {
+    @apply text-xs font-semibold uppercase tracking-widest text-slate-500 px-4 py-3;
+  }
+  .tracker-table td {
+    @apply px-4 py-3 text-sm;
+  }
+  .tracker-table tr:hover td {
+    @apply bg-white/[0.03];
+  }
+}
+
+@layer utilities {
+  /* Glow utilities */
+  .glow-cyan   { box-shadow: 0 0 20px rgba(34, 211, 238, 0.35); }
+  .glow-green  { box-shadow: 0 0 20px rgba(52, 211, 153, 0.35); }
+  .glow-red    { box-shadow: 0 0 20px rgba(251, 113, 133, 0.35); }
+  .glow-yellow { box-shadow: 0 0 20px rgba(251, 191, 36, 0.35);  }
+  .glow-purple { box-shadow: 0 0 20px rgba(167, 139, 250, 0.35); }
+
+  /* Gradient text */
+  .gradient-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #22d3ee 0%, #a78bfa 100%);
+  }
+
+  /* Shimmer effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255,255,255,0.03) 25%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0.03) 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s linear infinite;
+  }
+
+  /* No scrollbar */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
